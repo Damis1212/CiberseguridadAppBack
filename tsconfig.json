@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "ES2016",         // Compila a una versión de JavaScript compatible
+    "module": "CommonJS",       // Usa el sistema de módulos estándar de Node.js
+    "outDir": "./dist",         // Carpeta donde irá el código JavaScript compilado
+    "rootDir": "./src",         // Carpeta donde vivirá tu código TypeScript
+    "strict": true,             // Activa revisiones estrictas de tipos (¡buena práctica!)
+    "esModuleInterop": true,    // Permite importar módulos CommonJS de forma más sencilla
+    "skipLibCheck": true,       // Evita revisar los tipos de las librerías instaladas
+    "forceConsistentCasingInFileNames": true // Asegura que los nombres de archivo sean consistentes
+  },
+  "include": ["src/**/*"],     // Le dice a TypeScript que solo compile los archivos dentro de 'src'
+  "exclude": ["node_modules"] // Ignora la carpeta de dependencias
+}

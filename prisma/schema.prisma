@@ -1,0 +1,69 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Parent {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  childProfiles ChildProfile[] // Un padre puede tener varios perfiles de niño
+}
+
+model ChildProfile {
+  id        Int      @id @default(autoincrement())
+  username  String   // Nombre o apodo del niño
+  // Agrega aquí otros campos si los necesitas (ej. avatar, edad)
+
+  parentId  Int      // Clave foránea para enlazar con el padre
+  parent    Parent   @relation(fields: [parentId], references: [id]) // Define la relación
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  quizAttempts QuizAttempt[] // Add this line
+}
+
+model Quiz {
+  id          Int      @id @default(autoincrement())
+  title       String   // Título del quiz (ej. "Peligros en Redes Sociales")
+  description String?  // Descripción opcional
+  
+  questions   Question[] // Un quiz tiene varias preguntas
+  attempts    QuizAttempt[] // Un quiz puede tener varios intentos
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Question {
+  id          Int      @id @default(autoincrement())
+  text        String   // El texto de la pregunta
+  options     String[] // Un array de opciones de respuesta (ej. ["Sí", "No", "Tal vez"])
+  correctAnswer String // La respuesta correcta
+
+  quizId      Int      // Clave foránea para enlazar con el quiz
+  quiz        Quiz     @relation(fields: [quizId], references: [id]) // Define la relación
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model QuizAttempt {
+  id             Int      @id @default(autoincrement())
+  score          Int      // Puntaje obtenido
+  answers        Json?    // Opcional: Guardar las respuestas del niño en formato JSON
+  
+  childProfileId Int      // Clave foránea para enlazar con el perfil del niño
+  childProfile   ChildProfile @relation(fields: [childProfileId], references: [id]) // Define la relación
+  
+  quizId         Int      // Clave foránea para enlazar con el quiz
+  quiz           Quiz     @relation(fields: [quizId], references: [id]) // Define la relación
+
+  attemptedAt    DateTime @default(now()) // Fecha del intento
+}

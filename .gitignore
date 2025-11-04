@@ -1,0 +1,11 @@
+# Dependencias
+node_modules/
+
+# Archivos de build (JavaScript compilado)
+dist/
+
+# Archivos de entorno (Contiene contraseñas!)
+.env
+
+# Logs
+*.log
